@@ -479,8 +479,8 @@ impl Parser<'_, '_> {
         };
         self.expect(TokenKind::LBrace, "P0163", "expected an interface body")?;
         let (trait_uses, properties, methods, end) = self.parse_members(true)?;
-        debug_assert!(trait_uses.is_empty());
-        debug_assert!(properties.is_empty());
+        debug_assert_eq!(trait_uses, [] as [TraitUse; 0]);
+        debug_assert_eq!(properties, [] as [PropertyDecl; 0]);
         Some(Stmt {
             kind: StmtKind::Interface(InterfaceDecl {
                 name: self.text(name.span).to_owned(),
@@ -2418,7 +2418,7 @@ if ($answer > 40) {
     fn recovers_after_missing_expression() {
         let source = SourceFile::new("test.thp", "<?thp\n$x = ;\necho \"after\";");
         let output = parse(&source);
-        assert!(!output.diagnostics.is_empty());
+        assert_ne!(output.diagnostics.len(), 0);
         assert!(
             output
                 .program
@@ -2532,7 +2532,7 @@ try {
         else {
             panic!("expected try statement");
         };
-        assert!(catches.is_empty());
+        assert_eq!(catches.len(), 0);
         assert!(finally.is_some());
     }
 

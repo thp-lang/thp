@@ -541,10 +541,8 @@ impl Fixture {
         if current.is_none() {
             return Err("test contains no sections".to_owned());
         }
-        for required in ["TEST"] {
-            if !sections.contains_key(required) {
-                return Err(format!("missing --{required}-- section"));
-            }
+        if !sections.contains_key("TEST") {
+            return Err("missing --TEST-- section".to_owned());
         }
         if usize::from(sections.contains_key("FILE"))
             + usize::from(sections.contains_key("FILE_EXTERNAL"))

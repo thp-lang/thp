@@ -568,9 +568,8 @@ impl CallFrame {
         unsafe { &*self.program }
     }
     fn insert(&mut self, value: Value) -> *const ThpValue {
-        let Ok(token) = NEXT_HANDLE.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |token| {
-            token.checked_add(1)
-        }) else {
+        let token = NEXT_HANDLE.fetch_add(1, Ordering::Relaxed);
+        let Some(token) = token.checked_add(1) else {
             return ptr::null();
         };
         self.values.push((token, value));
