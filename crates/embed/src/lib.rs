@@ -514,14 +514,14 @@ mod tests {
         let response = Engine::default().execute("embed.thp", "<?thp\necho \"a\\x00b\";");
         assert_eq!(response.status, Status::Success);
         assert_eq!(response.output, b"a\0b");
-        assert!(response.error.is_empty());
+        assert_eq!(response.error.len(), 0);
     }
 
     #[test]
     fn embedding_api_returns_compile_diagnostics() {
         let response = Engine::default().execute("embed.thp", "<?thp\n$value = ;");
         assert_eq!(response.status, Status::CompileError);
-        assert!(!response.error.is_empty());
+        assert_ne!(response.error.len(), 0);
     }
 
     #[test]
@@ -537,7 +537,7 @@ mod tests {
         );
         assert_eq!(response.status, Status::RuntimeError);
         assert_eq!(response.output, b"before\n");
-        assert!(!response.error.is_empty());
+        assert_ne!(response.error.len(), 0);
     }
 
     #[test]

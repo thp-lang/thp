@@ -4032,7 +4032,7 @@ mod tests {
         let source = "<?thp\n$callback: callable<int, int> = fn(int $value): int => $value;\n$values = vector_map([1], $callback);\necho $callback(2);\n";
         let uri = Uri::from_str("file:///collections.thp").unwrap();
         let document = DocumentState::new(&uri, 1, source.to_owned());
-        assert!(document.diagnostics.is_empty());
+        assert_eq!(document.diagnostics.len(), 0);
         let token = |text: &str| {
             document
                 .tokens
@@ -4534,7 +4534,7 @@ function inspect(): void { greet("Ada, Lovelace", 1); }
     fn property_rename_updates_members_without_renaming_locals() {
         let source = "<?thp\nclass User { public string $name; }\nfunction read(User $user): string { return $user->name; }\n$name = \"local\";\n";
         let (server, uri) = server_with_source(source);
-        assert!(server.documents[&uri].diagnostics.is_empty());
+        assert_eq!(server.documents[&uri].diagnostics.len(), 0);
         let expected = source
             .replacen("$name", "$title", 1)
             .replace("->name", "->title");
@@ -4715,8 +4715,8 @@ function inspect(): void { greet("Ada, Lovelace", 1); }
         let declaration = path_to_uri(&root.join("shared/Functions.thp")).unwrap();
         let local_call = path_to_uri(&root.join("one/call.thp")).unwrap();
         let other_call = path_to_uri(&root.join("two/call.thp")).unwrap();
-        assert!(server.documents[&declaration].diagnostics.is_empty());
-        assert!(server.documents[&local_call].diagnostics.is_empty());
+        assert_eq!(server.documents[&declaration].diagnostics.len(), 0);
+        assert_eq!(server.documents[&local_call].diagnostics.len(), 0);
         let symbol = server
             .symbol_at(
                 &declaration,
@@ -4970,7 +4970,7 @@ function inspect(): void { greet("Ada, Lovelace", 1); }
                 let formatted = format_source(&source, &parsed.tokens, 2, true);
                 assert!(formatted.contains(&literal), "{formatted:?}");
                 let reparsed = thp_syntax::parse(&SourceFile::new("format.thp", formatted.clone()));
-                assert!(reparsed.diagnostics.is_empty());
+                assert_eq!(reparsed.diagnostics.len(), 0);
                 assert_eq!(
                     format_source(&formatted, &reparsed.tokens, 2, true),
                     formatted
@@ -5056,7 +5056,7 @@ function inspect(): void { greet("Ada, Lovelace", 1); }
         .unwrap();
         std::fs::write(root.join("main.thp"), "<?thp\necho \"disk\";\n").unwrap();
         let config = ProjectConfig::load(root).unwrap();
-        assert!(validate_autoload(root, &config).is_empty());
+        assert_eq!(validate_autoload(root, &config).len(), 0);
 
         let root_uri = path_to_uri(root).unwrap();
         let (connection, _client) = lsp_server::Connection::memory();

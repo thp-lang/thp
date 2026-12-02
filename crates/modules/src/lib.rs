@@ -2402,7 +2402,7 @@ mod tests {
             "<?thp\nuse Vendor\\Client as C;\nuse function Vendor\\make;\nfunction run(C $c): int { return make(); }\n$callback = make;",
         );
         let mut program = parse(&source).program;
-        assert!(resolve_program(&mut program, &index).is_empty());
+        assert_eq!(resolve_program(&mut program, &index).len(), 0);
         let StmtKind::Function(function) = &program.statements[0].kind else {
             panic!("expected function");
         };

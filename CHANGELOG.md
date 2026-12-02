@@ -7,7 +7,7 @@ remain marked as prereleases while THP is experimental.
 
 ## [Unreleased]
 
-## [0.12.0] - Unreleased
+## [0.12.0] - 2026-12-02
 
 ### Added
 

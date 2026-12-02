@@ -21,7 +21,7 @@ fn empty_project_uses_built_in_defaults() {
         .resolve(None)
         .expect("resolve");
     assert_eq!(profile.runtime, RuntimeConfig::default());
-    assert!(profile.extensions().is_empty());
+    assert_eq!(profile.extensions().len(), 0);
 }
 
 #[test]
